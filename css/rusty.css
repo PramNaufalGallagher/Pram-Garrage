@@ -1,0 +1,511 @@
+:root {
+  --primary: #b6895b;
+  --bg: #010101;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+}
+
+body {
+  font-family: "poppins", sans-serif;
+  background-color: var(--bg);
+  color: #fff;
+  min-height: 3000px;
+}
+
+/* Navbar */
+
+/* Menghapus garis bawah di semua link secara global agar tidak ditimpa Bootstrap */
+a {
+  text-decoration: none !important;
+}
+
+/* Jika ingin memastikan garis bawah juga hilang saat kursor diarahkan (hover) */
+a:hover {
+  text-decoration: none !important;
+}
+
+.nav-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 7%;
+  background-color: rgb(1, 1, 1, 0.8);
+  border-bottom: 1px solid #513c28;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+.nav-custom .navbar-logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  font-style: italic;
+}
+
+.nav-custom .navbar-logo span {
+  color: var(--primary);
+}
+
+.nav-custom .nav-menu a {
+  color: #fff;
+  display: inline-block;
+  font-size: 1.3rem;
+  margin: 0 1rem;
+}
+
+.nav-custom .nav-menu a:hover {
+  color: var(--primary);
+}
+
+.nav-custom .nav-menu a::after {
+  content: "";
+  display: block;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.1rem solid var(--primary);
+  transform: scaleX(0);
+  transition: 0.2s linear;
+}
+
+.nav-custom .nav-menu a:hover::after {
+  transform: scaleX(0.5);
+}
+
+.nav-custom .navbar-extra a {
+  color: #fff;
+  margin: 0 0.5rem;
+}
+
+.nav-custom .navbar-extra a:hover {
+  color: var(--primary);
+}
+
+#hamburger-menu {
+  display: none;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-image: url("../img/header-bg.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 27.5%;
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(1, 1, 3, 1) 8%,
+    rgba(255, 255, 255, 0) 50%
+  );
+}
+
+.hero .content {
+  padding: 1.4rem 7%;
+  max-width: 70rem;
+}
+
+.hero .content h1 {
+  font-size: 5rem;
+  color: #fff;
+  text-shadow: 8px 8px 10px rgba(1, 1, 3, 0.5);
+  line-height: 1.2;
+  margin-bottom: 0 !important; /* Tambahkan ini untuk membuang margin-bottom bawaan Bootstrap */
+  margin-top: 0 !important; /* Memastikan tidak ada margin atas liar */
+}
+
+.hero .content h1 span {
+  color: var(--primary);
+}
+
+.hero .content p {
+  font-size: 1.1rem;
+  margin-top: 0.3rem !important; /* Tambahkan !important agar jarak atasnya tetap 0.3rem */
+  margin-bottom: 0 !important; /* Tambahkan ini untuk membuang margin-bottom bawaan Bootstrap */
+  line-height: 1.4;
+  text-shadow: 1px 1px 3px rgba(1, 1, 3, 0.5);
+}
+
+.hero .content .cta {
+  margin-top: 1rem;
+  display: inline-block;
+  padding: 1rem 3rem;
+  font-size: 1.4rem;
+  color: #fff;
+  background-color: var(--primary);
+  border-radius: 0.5rem;
+  box-shadow: 1px 1px 3px rgba(1, 1, 3, 0.5);
+}
+/* End Hero Section*/
+
+/* About Section*/
+.about,
+.menu,
+.contact {
+  padding: 8rem 7% 1.4rem;
+}
+
+.about h2,
+.menu h2,
+.contact h2 {
+  text-align: center;
+  font-size: 2.6rem;
+  margin-bottom: 3rem;
+}
+
+.about h2 span,
+.menu h2 span,
+.contact h2 span {
+  color: var(--primary);
+}
+
+.about .about-wrapper {
+  display: flex;
+}
+
+.about .about-wrapper .about-img {
+  flex: 1 1 45rem;
+}
+
+.about .about-wrapper .about-img img {
+  width: 100%;
+}
+
+.about .about-wrapper .content {
+  flex: 1 1 35rem;
+  padding: 0 1rem;
+}
+
+.about .about-wrapper .content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.about .about-wrapper .content p {
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+  font-weight: 100;
+  line-height: 1.6;
+}
+/* End About Section*/
+
+/* Menu Section*/
+.menu h2,
+.contact h2 {
+  margin-bottom: 1rem;
+}
+
+.menu .p1,
+.contact .p1 {
+  text-align: center;
+  max-width: 30rem;
+  margin: auto;
+  font-weight: 100;
+  line-height: 1.6;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(300px, 1fr)
+  ); /* Responsif otomatis */
+  justify-content: center; /* Meratakan grid item ke tengah */
+  gap: 20px;
+  max-width: 1000px; /* Batasi lebar maksimal agar tidak terlalu renggang di layar lebar */
+  margin: 0 auto; /* Pusatkan container utama */
+  margin-top: 3rem;
+}
+
+/* Custom style untuk kategori agar menyatu dengan tema website */
+.category-nav .nav-link {
+  color: #ffffff; /* Warna teks default putih */
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 20px; /* Membuat sudut tombol melengkung halus */
+  padding: 6px 16px;
+}
+
+.category-nav .nav-link:hover {
+  color: #df9e5c; /* Warna gold/oranye saat di-hover (menyesuaikan logo) */
+}
+
+.category-nav .nav-link.active {
+  background-color: #df9e5c; /* Warna background aktif menyesuaikan tema */
+  color: #000000; /* Warna teks hitam saat aktif agar kontras */
+}
+/* End Menu Section*/
+
+/* Start Kontak Section*/
+.contact .roww {
+  display: flex;
+  margin-top: 2rem;
+  background-color: #222;
+  align-items: stretch; /* Membuat tinggi peta dan form sama rata */
+  max-height: 450px; /* Batasi tinggi maksimal agar langsung pas di layar */
+}
+
+.contact .roww .map {
+  flex: 1 1 45rem;
+  width: 100%;
+  object-fit: cover;
+}
+
+.contact .roww form {
+  flex: 1 1 45rem;
+  padding: 1.5rem 2rem; /* Diperkecil dari sebelumnya */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Memposisikan form tepat di tengah secara vertikal */
+}
+
+.contact .roww form .input-group {
+  display: flex;
+  align-items: center;
+  margin-top: 1rem; /* Jarak antar input dipersempit */
+  background-color: var(--bg);
+  border: 1px solid #eee;
+  padding-left: 1rem;
+}
+
+.contact .roww form .input-group input {
+  width: 100%;
+  padding: 0.8rem 1rem; /* Diperkecil menjadi di bawah 1rem agar kotak menjadi tipis */
+  font-size: 1.4rem; /* Teks dikecilkan sedikit lagi */
+  background: none;
+  color: #fff;
+}
+
+.contact .roww form .btn {
+  margin-top: 1.5rem;
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  font-size: 1.7rem;
+  color: #fff;
+  background-color: var(--primary);
+  cursor: pointer;
+}
+/* End Kontak Section*/
+
+/* ================= FOOTER STYLE ================= */
+.footer {
+  background-color: #111; /* Warna hitam yang sedikit lebih gelap dari background web */
+  padding: 5rem 7% 2rem;
+  border-top: 1px solid #333;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  justify-content: space-between;
+}
+
+.footer-box {
+  flex: 1 1 25rem;
+}
+
+/* Styling Brand Logo */
+.footer-logo {
+  font-size: 2.5rem;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-logo span {
+  color: var(--primary) /* Sesuaikan dengan warna cokelat/emas tombol kamu */
+}
+
+.footer-box p {
+  color: #aaa;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  margin-top: 1.5rem;
+}
+
+/* Styling Judul Kolom */
+.footer-box h3 {
+  color: #fff;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+/* Garis bawah dekoratif kecil pada judul */
+.footer-box h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.5rem;
+  width: 4rem;
+  height: 2px;
+  background-color: var(--primary)
+}
+
+/* Styling Menu Links */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.footer-links a {
+  color: #aaa;
+  font-size: 1.4rem;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--primary)
+  padding-left: 0.5rem; /* Efek bergeser sedikit saat di-hover */
+}
+
+/* Styling Credit Bagian Paling Bawah */
+.footer-credit {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid #222;
+}
+
+.footer-credit p {
+  color: #777;
+  font-size: 1.2rem;
+}
+
+.footer-credit a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Responsif untuk Layar Handphone */
+@media (max-width: 758px) {
+  .footer {
+    padding: 4rem 7% 2rem;
+  }
+  .footer-container {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+}
+
+/* Media Queries */
+/* Media Queries */
+
+/* laptop */
+@media (max-width: 1366px) {
+  html {
+    font-size: 75%;
+  }
+}
+
+/* tablet */
+@media (max-width: 758px) {
+  html {
+    font-size: 62.5%;
+  }
+
+  #hamburger-menu {
+    display: inline-block;
+  }
+
+  .nav-custom .nav-menu {
+    position: absolute;
+    top: 100%;
+    right: -100%;
+    background-color: #fff;
+    width: 30rem;
+    height: 100vh;
+    transition: 0.3s;
+  }
+
+  .nav-custom .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-custom .nav-menu a {
+    color: var(--bg);
+    display: block;
+    margin: 1.5rem;
+    padding: 0.5rem;
+    font-size: 2rem;
+  }
+
+  .nav-custom .nav-menu a::after {
+    transform-origin: 0 0;
+  }
+
+  .nav-custom .nav-menu a:hover::after {
+    transform: scaleX(0.2);
+  }
+
+  .about .about-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .about .about-wrapper .about-img img {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .about .about-wrapper .content {
+    padding: 0;
+  }
+
+  .about .about-wrapper .content h3 {
+    margin-top: 1rem;
+    font-size: 2rem;
+  }
+
+  .about .about-wrapper .content p {
+    font-size: 1.6rem;
+  }
+
+  .menu p1 {
+    font-size: 1.2rem;
+  }
+
+  .contact .roww {
+    flex-wrap: wrap;
+    max-height: none !important; /* Menghapus paksa batasan 450px */
+    height: auto !important; /* Memaksa wadah melar mengikuti isi */
+  }
+
+  .contact .roww .map {
+    height: 30rem;
+  }
+
+  .contact .roww form {
+    padding-top: 0;
+  }
+}
+
+/* mobile phone */
+@media (max-width: 450px) {
+  html {
+    font-size: 55%;
+  }
+}
